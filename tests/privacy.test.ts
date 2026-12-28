@@ -36,7 +36,8 @@ describe('sin red, sin pagos, sin IA', () => {
 
   it('no carga nada de otros dominios (scripts, estilos, fuentes)', () => {
     const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
-    expect(html).not.toMatch(/<(script|link)[^>]+(src|href)=["']https?:/);
+    // canonical solo declara la dirección: el navegador no la descarga.
+    expect(html).not.toMatch(/<(script|link)(?! rel="canonical")[^>]+(src|href)=["']https?:/);
   });
 });
 

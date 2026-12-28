@@ -1,4 +1,4 @@
-# Publica la web en GitHub Pages (https://iagoestevez.com/longsaw/) en cada push a main.
+# Publica la web en GitHub Pages (https://longsaw.iagoestevez.com/) en cada push a main.
 # Requiere una sola vez: Settings → Pages → Source: "GitHub Actions".
 name: Deploy a GitHub Pages
 
@@ -28,8 +28,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-        env:
-          BASE_PATH: /longsaw/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
